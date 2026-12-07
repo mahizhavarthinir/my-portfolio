@@ -20,9 +20,10 @@ instance/
 *.sqlite3
 contacts.csv
 
-# IDE / OS
+# IDE / OS / Vercel CLI
 .vscode/
 .idea/
+.vercel/
 .DS_Store
 Thumbs.db
 
