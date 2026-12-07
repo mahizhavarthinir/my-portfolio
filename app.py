@@ -408,8 +408,13 @@ def _register_error_handlers(app: Flask) -> None:
         return jsonify({"success": False, "message": "An unexpected server error occurred."}), 500
 
 
+app = create_app(
+    "production"
+    if (os.environ.get("VERCEL") and os.environ.get("SECRET_KEY"))
+    else None
+)
+
 if __name__ == "__main__":
-    app = create_app()
     debug_mode = os.environ.get("FLASK_ENV", "development").lower() == "development"
     port = int(os.environ.get("PORT", "5000"))
     app.run(host="0.0.0.0", port=port, debug=debug_mode)
