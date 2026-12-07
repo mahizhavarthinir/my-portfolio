@@ -273,7 +273,7 @@ PORTFOLIO_DATA = {
     "contact": {
         "email": "mahizhavarthinir@gmail.com",
         "linkedin": "https://linkedin.com/in/mahizhavarthini-ramanathan-6371a23a7",
-        "github": "https://github.com/mahizhavarthinir-github",
+        "github": "https://github.com/mahizhavarthinir/my-portfolio",
         "leetcode": "https://leetcode.com/u/Mahizhavarthini",
     },
 }

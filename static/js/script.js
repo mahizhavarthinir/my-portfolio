@@ -651,9 +651,16 @@ function initCommandPalette() {
     { label: "Jump to Contact", hint: "#contact", action: () => scrollToSection("#contact") },
     { label: "Toggle Dark / Light Mode", hint: "Theme", action: () => window.__togglePortfolioTheme?.() },
     { label: "Open Ask Mahi's AI", hint: "AI Chat", action: () => window.__openAiChat?.() },
-    { label: "Open GitHub", hint: "External", action: () => window.open("https://github.com/mahizhavarthinir-github", "_blank", "noopener") },
+    { label: "Open GitHub", hint: "External", action: () => window.open("https://github.com/mahizhavarthinir/my-portfolio", "_blank", "noopener") },
     { label: "Open LinkedIn", hint: "External", action: () => window.open("https://linkedin.com/in/mahizhavarthini-ramanathan-6371a23a7", "_blank", "noopener") },
-    { label: "Download Resume PDF", hint: "PDF", action: () => { window.location.href = "/resume/download"; } },
+    { label: "Download Resume PDF", hint: "PDF", action: () => {
+      const a = document.createElement("a");
+      a.href = "/resume/download";
+      a.download = "Mahizhavarthinir_Resume.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } },
   ];
 
   let activeIdx = 0;
@@ -807,8 +814,13 @@ function initContactForm() {
     });
   });
 
+  let isSubmitting = false;
+  let lastSubmittedFingerprint = "";
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
     clearAllErrors();
     if (statusEl) statusEl.hidden = true;
     if (successAnim) successAnim.hidden = true;
@@ -820,9 +832,16 @@ function initContactForm() {
       return;
     }
 
+    const fingerprint = `${values.email.toLowerCase()}|${values.company.toLowerCase()}|${values.message.toLowerCase()}`;
+    if (fingerprint === lastSubmittedFingerprint) {
+      showErrorBanner("This message was already submitted. Please edit your message before sending again.");
+      return;
+    }
+
     const honeypot = document.getElementById("website")?.value || "";
     const csrfToken = csrfMeta?.getAttribute("content") || form.querySelector('input[name="csrf_token"]')?.value || "";
 
+    isSubmitting = true;
     setLoading(true);
     try {
       const response = await fetch(form.action, {
@@ -844,11 +863,13 @@ function initContactForm() {
         return;
       }
 
+      lastSubmittedFingerprint = fingerprint;
       form.reset();
       showSuccessAnimation(result.message || "Message sent!");
     } catch {
       showErrorBanner("Network error while contacting the server. Please try again.");
     } finally {
+      isSubmitting = false;
       setLoading(false);
     }
   });

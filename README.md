@@ -115,7 +115,7 @@ python -c "import secrets; print(secrets.token_hex(32))"
 ## 8. Google Apps Script Configuration
 
 1. Open [Google Sheets](https://sheets.google.com) and create a spreadsheet with Row 1 headers:  
-   `Timestamp` | `Name` | `Email` | `Company` | `Message`
+   `Timestamp` | `Full Name` | `Email Address` | `Subject` | `Message` | `Consent`
 2. Go to **Extensions > Apps Script**, replace starter code with:
 
 ```javascript
@@ -125,11 +125,12 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents || "{}");
 
     sheet.appendRow([
-      data.Timestamp || new Date().toISOString(),
-      data.Name || "",
-      data.Email || "",
-      data.Company || "",
-      data.Message || ""
+      data["Submitted At"] || data.Timestamp || new Date().toISOString(),
+      data["Full Name"] || data.Name || "",
+      data["Email Address"] || data.Email || "",
+      data.Subject || data.Company || "Portfolio Inquiry",
+      data.Message || "",
+      data.Consent || "Yes"
     ]);
 
     return ContentService

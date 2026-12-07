@@ -74,6 +74,8 @@ def test_homepage_contains_verified_info_skills_projects_and_sections(client):
     ]:
         assert project_title in html
 
+    assert "https://github.com/mahizhavarthinir/my-portfolio" in html
+    assert "mahizhavarthinir-github" not in html
     assert "https://github.com/mahizhavarthinir/job-automation-system" in html
     assert "https://github.com/crickamal227-pixel/PROLET" in html
     assert "https://github.com/mahizhavarthinir/Chat-Ollama-LLM-Assistant" in html
@@ -126,7 +128,10 @@ def test_resume_download_serves_pdf(client):
     res = client.get("/resume/download")
     assert res.status_code == 200
     assert "application/pdf" in res.content_type
-    assert "attachment" in res.headers.get("Content-Disposition", "")
+    disposition = res.headers.get("Content-Disposition", "")
+    assert "attachment" in disposition
+    assert "Mahizhavarthinir_Resume.pdf" in disposition
+    assert "no-store" in res.headers.get("Cache-Control", "")
     assert res.data.startswith(b"%PDF-")
 
 
@@ -169,6 +174,11 @@ def test_contact_stores_in_db_forwards_to_google_script_and_falls_back_to_csv(ap
 
     class FakeResp:
         status_code = 200
+        headers = {"Content-Type": "application/json"}
+        text = '{"status": "success"}'
+
+        def json(self):
+            return {"status": "success"}
 
     def fake_post(url, json=None, timeout=8):
         captured["url"] = url
@@ -191,6 +201,25 @@ def test_contact_stores_in_db_forwards_to_google_script_and_falls_back_to_csv(ap
     assert res_ok.status_code == 201
     assert res_ok.get_json()["storage"] == "google_sheet"
     assert captured["json"]["Name"] == "Ananya"
+    assert captured["json"]["Full Name"] == "Ananya"
+    assert captured["json"]["Email Address"] == "ananya@example.com"
+    assert captured["json"]["Subject"] == "AI Lab"
+    assert captured["json"]["Consent"] == "Yes"
+    assert "Submission Hash" in captured["json"]
+
+    # Case 1b: Exact duplicate submission must be rejected (409) without duplicating DB/Sheet rows
+    res_dup = client.post(
+        "/contact",
+        headers={"X-CSRFToken": csrf_token},
+        json={
+            "name": "Ananya",
+            "email": "ananya@example.com",
+            "company": "AI Lab",
+            "message": "Interested in collaborating on multi-agent AI.",
+        },
+    )
+    assert res_dup.status_code == 409
+    assert res_dup.get_json()["duplicate"] is True
 
     # Case 2: Apps Script fails -> still persisted in DB + written to contacts.csv
     monkeypatch.setattr("app._forward_to_google_script", lambda _u, _d: (False, "NetworkError"))

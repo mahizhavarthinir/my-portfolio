@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+TMP_DIR = Path("/tmp")
 
 
 def normalize_database_url(database_url: str | None) -> str | None:
@@ -48,20 +50,29 @@ class BaseConfig:
 
     # Google Apps Script Web App endpoint (loaded strictly from .env / environment)
     GOOGLE_SCRIPT_URL = os.environ.get("GOOGLE_SCRIPT_URL", "").strip()
-    CONTACTS_CSV_PATH = str(BASE_DIR / "contacts.csv")
+    CONTACTS_CSV_PATH = (
+        str(TMP_DIR / "contacts.csv") if IS_VERCEL else str(BASE_DIR / "contacts.csv")
+    )
 
     RESUME_FOLDER = str(BASE_DIR / "static" / "files")
     RESUME_FILENAME = os.environ.get("RESUME_FILENAME", "resume.pdf")
+    RESUME_DOWNLOAD_NAME = os.environ.get(
+        "RESUME_DOWNLOAD_NAME", "Mahizhavarthinir_Resume.pdf"
+    )
     MAX_CONTENT_LENGTH = 1 * 1024 * 1024
 
 
 class DevelopmentConfig(BaseConfig):
     """Local development configuration using SQLite by default."""
 
-    DEBUG = True
+    DEBUG = False if IS_VERCEL else True
     SQLALCHEMY_DATABASE_URI = (
         normalize_database_url(os.environ.get("DATABASE_URL"))
-        or f"sqlite:///{(BASE_DIR / 'instance' / 'portfolio.db').as_posix()}"
+        or (
+            "sqlite:////tmp/portfolio.db"
+            if IS_VERCEL
+            else f"sqlite:///{(BASE_DIR / 'instance' / 'portfolio.db').as_posix()}"
+        )
     )
     SQLALCHEMY_ENGINE_OPTIONS = _build_engine_options(SQLALCHEMY_DATABASE_URI)
     SESSION_COOKIE_SECURE = False
@@ -75,7 +86,11 @@ class ProductionConfig(BaseConfig):
     SECRET_KEY = os.environ.get("SECRET_KEY", "")
     SQLALCHEMY_DATABASE_URI = (
         normalize_database_url(os.environ.get("DATABASE_URL"))
-        or f"sqlite:///{(BASE_DIR / 'instance' / 'portfolio.db').as_posix()}"
+        or (
+            "sqlite:////tmp/portfolio.db"
+            if IS_VERCEL
+            else f"sqlite:///{(BASE_DIR / 'instance' / 'portfolio.db').as_posix()}"
+        )
     )
     SQLALCHEMY_ENGINE_OPTIONS = _build_engine_options(SQLALCHEMY_DATABASE_URI)
     SESSION_COOKIE_SECURE = True

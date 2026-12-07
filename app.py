@@ -59,16 +59,39 @@ def _forward_to_google_script(script_url: str, row_data: dict) -> tuple[bool, st
         return False, "GOOGLE_SCRIPT_URL is not configured."
     try:
         response = requests.post(script_url, json=row_data, timeout=8)
-        if 200 <= response.status_code < 300:
-            return True, None
-        return False, f"Apps Script returned HTTP {response.status_code}"
+        if not (200 <= response.status_code < 300):
+            return False, f"Apps Script returned HTTP {response.status_code}"
+
+        content_type = (response.headers.get("Content-Type") or "").lower()
+        body_text = (response.text or "").strip()
+        if "text/html" in content_type or body_text.lower().startswith("<!doctype") or "<html" in body_text.lower():
+            return False, "Apps Script returned an HTML login/error page instead of JSON."
+
+        try:
+            body_json = response.json()
+            if isinstance(body_json, dict) and (
+                str(body_json.get("status", "")).lower() == "error"
+                or body_json.get("success") is False
+                or body_json.get("ok") is False
+            ):
+                return False, str(body_json.get("message") or "Apps Script reported an error.")
+        except ValueError:
+            pass
+
+        return True, None
     except requests.RequestException as exc:
         return False, type(exc).__name__
 
 
 def create_app(config_name: str | None = None) -> Flask:
     """Create and configure the Flask application instance."""
-    app = Flask(__name__, instance_relative_config=True)
+    is_vercel = bool(os.environ.get("VERCEL"))
+    flask_kwargs = (
+        {"instance_path": "/tmp/instance", "instance_relative_config": False}
+        if is_vercel
+        else {"instance_relative_config": True}
+    )
+    app = Flask(__name__, **flask_kwargs)
 
     env_name = (
         config_name
@@ -89,6 +112,10 @@ def create_app(config_name: str | None = None) -> Flask:
     db.init_app(app)
     migrate.init_app(app, db)
     csrf.init_app(app)
+
+    if is_vercel and app.config.get("SQLALCHEMY_DATABASE_URI", "").startswith("sqlite:///"):
+        with app.app_context():
+            db.create_all()
 
     _register_security_headers(app)
     _register_routes(app)
@@ -207,6 +234,26 @@ def _register_routes(app: Flask) -> None:
             )
         ).hexdigest()
 
+        # Prevent duplicate submissions with the same email, subject, and message
+        existing_entry = ContactMessage.query.filter_by(
+            submission_hash=submission_hash
+        ).first()
+        if existing_entry is not None:
+            return (
+                jsonify(
+                    {
+                        "success": False,
+                        "duplicate": True,
+                        "message": (
+                            "This exact message has already been submitted. "
+                            "Please modify your message before sending again."
+                        ),
+                        "errors": {},
+                    }
+                ),
+                409,
+            )
+
         # 4. Save to SQLAlchemy database (SQLite locally / PostgreSQL on Render)
         try:
             db_entry = ContactMessage(
@@ -233,16 +280,23 @@ def _register_routes(app: Flask) -> None:
                 500,
             )
 
+        submitted_at = (
+            db_entry.created_at.isoformat()
+            if db_entry.created_at
+            else datetime.now(timezone.utc).isoformat()
+        )
         row_data = {
-            "Timestamp": (
-                db_entry.created_at.isoformat()
-                if db_entry.created_at
-                else datetime.now(timezone.utc).isoformat()
-            ),
+            "Timestamp": submitted_at,
+            "Submitted At": submitted_at,
             "Name": cleaned["name"],
+            "Full Name": cleaned["name"],
             "Email": cleaned["email"],
+            "Email Address": cleaned["email"],
+            "Subject": subject_label[:150],
             "Company": cleaned["company"],
             "Message": cleaned["message"],
+            "Consent": "Yes" if db_entry.consent_given else "No",
+            "Submission Hash": submission_hash,
         }
 
         # 5. Forward to Google Apps Script if configured; otherwise record CSV fallback
@@ -260,8 +314,9 @@ def _register_routes(app: Flask) -> None:
                     {
                         "success": True,
                         "storage": "google_sheet",
+                        "sheets_synced": True,
                         "db_id": db_entry.id,
-                        "message": "Message sent! Mahi will get back to you soon.",
+                        "message": "Message sent and saved to Google Sheets! Mahi will get back to you soon.",
                     }
                 ),
                 201,
@@ -283,8 +338,9 @@ def _register_routes(app: Flask) -> None:
                 {
                     "success": True,
                     "storage": "csv_fallback",
+                    "sheets_synced": False,
                     "db_id": db_entry.id,
-                    "message": "Message received and saved safely! Mahi will get back to you soon.",
+                    "message": "Message saved safely! Mahi will get back to you soon.",
                 }
             ),
             201,
@@ -292,9 +348,10 @@ def _register_routes(app: Flask) -> None:
 
     @app.route("/resume/download", methods=["GET"])
     def download_resume():
-        """Serve static/files/resume.pdf as a downloadable PDF."""
+        """Force-download static/files/resume.pdf as Mahizhavarthinir_Resume.pdf."""
         resume_folder = Path(app.config["RESUME_FOLDER"])
         resume_filename = app.config["RESUME_FILENAME"]
+        download_name = app.config.get("RESUME_DOWNLOAD_NAME", "Mahizhavarthinir_Resume.pdf")
         target_path = resume_folder / resume_filename
 
         if not target_path.is_file():
@@ -303,13 +360,17 @@ def _register_routes(app: Flask) -> None:
                 404,
             )
 
-        return send_from_directory(
+        response = send_from_directory(
             directory=str(resume_folder),
             path=resume_filename,
             as_attachment=True,
-            download_name=resume_filename,
+            download_name=download_name,
             mimetype="application/pdf",
         )
+        response.headers["Content-Disposition"] = f'attachment; filename="{download_name}"'
+        response.headers["Cache-Control"] = "no-store, max-age=0"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
 
 
 def _register_error_handlers(app: Flask) -> None:
