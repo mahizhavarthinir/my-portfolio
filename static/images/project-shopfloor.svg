@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Shopfloor Tracking and Costing System UI illustration">
+  <rect width="640" height="360" fill="#0B0D10"/>
+  <circle cx="510" cy="270" r="110" fill="#10D992" opacity="0.07"/>
+  <circle cx="120" cy="80" r="95" fill="#DC263E" opacity="0.08"/>
+  <rect x="28" y="26" width="584" height="308" rx="16" fill="#11151C" stroke="#262D38" stroke-width="1.5"/>
+  <text x="48" y="54" fill="#9CA3AF" font-family="monospace" font-size="11">MSME SHOPFLOOR • JWT RBAC • COST REPORTS</text>
+  <rect x="476" y="38" width="114" height="22" rx="11" fill="#10D992" opacity="0.16" stroke="#10D992"/>
+  <text x="533" y="53" text-anchor="middle" fill="#10D992" font-family="monospace" font-size="10" font-weight="700">JWT SECURED</text>
+  <!-- 3 KPI Panels -->
+  <rect x="48" y="76" width="170" height="84" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <text x="64" y="100" fill="#9CA3AF" font-family="monospace" font-size="10">SHIFT OUTPUT</text>
+  <rect x="64" y="114" width="110" height="12" rx="6" fill="#10D992"/>
+  <rect x="64" y="134" width="76" height="8" rx="4" fill="#262D38"/>
+
+  <rect x="234" y="76" width="170" height="84" rx="12" fill="#0B0D10" stroke="#DC263E" stroke-width="1.5"/>
+  <text x="250" y="100" fill="#9CA3AF" font-family="monospace" font-size="10">UNIT COSTING</text>
+  <rect x="250" y="114" width="122" height="12" rx="6" fill="#DC263E"/>
+  <rect x="250" y="134" width="90" height="8" rx="4" fill="#262D38"/>
+
+  <rect x="420" y="76" width="170" height="84" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <text x="436" y="100" fill="#9CA3AF" font-family="monospace" font-size="10">EXPORT REPORT</text>
+  <rect x="436" y="114" width="132" height="26" rx="8" fill="#10D992" opacity="0.18" stroke="#10D992"/>
+  <text x="502" y="131" text-anchor="middle" fill="#10D992" font-family="monospace" font-size="11" font-weight="700">CSV / PDF</text>
+
+  <!-- Production Table & Trend -->
+  <rect x="48" y="178" width="336" height="134" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <rect x="66" y="198" width="296" height="14" rx="4" fill="#1F2937"/>
+  <rect x="66" y="224" width="240" height="10" rx="4" fill="#10D992" opacity="0.55"/>
+  <rect x="66" y="248" width="275" height="10" rx="4" fill="#374151"/>
+  <rect x="66" y="272" width="210" height="10" rx="4" fill="#DC263E" opacity="0.6"/>
+
+  <rect x="400" y="178" width="190" height="134" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <polyline points="420,282 452,254 484,264 518,220 552,232 574,198" fill="none" stroke="#10D992" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="518" cy="220" r="5" fill="#DC263E"/>
+  <circle cx="574" cy="198" r="5" fill="#10D992"/>
+</svg>

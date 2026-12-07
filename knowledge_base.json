@@ -1,0 +1,44 @@
+{
+  "owner": {
+    "name": "Mahizhavarthini R",
+    "casual_name": "Mahi",
+    "title": "Full Stack Developer | B.Tech Artificial Intelligence and Data Science",
+    "college": "Sri Shakthi Institute of Engineering and Technology",
+    "positioning": "I build AI that actually ships: from multi-agent systems to local LLMs.",
+    "languages": ["Tamil", "English"],
+    "email": "mahizhavarthinir@gmail.com"
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "keywords": ["hi", "hello", "hey", "who are you", "who is mahi"],
+      "reply": "Hi! I'm Mahi's Portfolio AI. Mahizhavarthini R (Mahi) is a 3rd-year B.Tech AI & Data Science student who builds AI that actually ships—from multi-agent systems to local LLMs. She speaks Tamil and English and has shipped 6+ full-stack AI applications."
+    },
+    {
+      "id": "skills",
+      "keywords": ["skill", "skills", "tech", "stack", "python", "java", "html", "css", "javascript", "sql", "fastapi", "flask", "langchain", "crewai", "react", "next", "node", "docker", "ollama", "llama", "mistral", "gemini", "rag", "nlp", "ml", "ai"],
+      "reply": "Mahi's core stack includes:\n• Languages: Python, Java, HTML, CSS, JavaScript, SQL\n• Frameworks & Libraries: FastAPI, Flask, LangChain, CrewAI, Scikit-learn, Pandas, NumPy, React.js, Next.js, Node.js, Express\n• Databases & AI Models: PostgreSQL, SQLite, MongoDB, ChromaDB, Gemini API, Ollama, LLaMA 3, Mistral\n• Tools: Git, GitHub, Docker, VS Code, Jupyter, Google Colab\n• Core AI Skills: Machine Learning, NLP, Generative AI, RAG, Multi-Agent Systems, Prompt Engineering."
+    },
+    {
+      "id": "projects",
+      "keywords": ["project", "projects", "job automation", "shopfloor", "prolet", "ollama", "research assistant", "predictive", "maintenance", "apps"],
+      "reply": "Mahi has built 6 full-stack AI & engineering projects:\n1. AI Job Automation System (4 AI agents with LangChain, CrewAI, FastAPI, Next.js & PostgreSQL)\n2. Shopfloor Tracking & Costing System (MSME app with Node.js, Express, PostgreSQL, React 18 & JWT)\n3. ProLet AI (Gemini-powered multilingual letter generator; ~80% faster creation, <2s latency)\n4. Chat-Ollama (Privacy-first local LLM chatbot in Docker with LLaMA 3 & Mistral)\n5. AI Research Assistant (RAG-LLM-MCP platform for cited, verifiable answers)\n6. Predictive Maintenance using Machine Learning (Scikit-learn, Pandas, NumPy sensor pipeline)."
+    },
+    {
+      "id": "research",
+      "keywords": ["research", "research work", "paper", "published", "publication", "ijrpr", "rag-llm-mcp", "co-authored", "journal"],
+      "reply": "Mahi's published research work in IJRPR includes:\n• \"AI Research Assistant: A Unified RAG-LLM-MCP Platform\" (co-authored research paper, Sri Shakthi Institute of Engineering and Technology — IJRPR, ISSN 2582-7421, Ref. No. 149603-5)\n• \"ProLet AI, Multilingual Letter Generator\" (Published Work — IJRPR, Ref. No. 139279-2)."
+    },
+    {
+      "id": "education",
+      "keywords": ["education", "college", "school", "degree", "cgpa", "marks", "sslc", "hsc", "shakthi", "auxilium", "immaculate", "btech", "b.tech"],
+      "reply": "Education background:\n• B.Tech Artificial Intelligence & Data Science (3rd Year) — Sri Shakthi Institute of Engineering and Technology (2024–2028 Expected), CGPA 83.4% up to 5th semester\n• Higher Secondary Certificate — Auxilium Girls Higher Secondary School, State Board (2023), 85%\n• SSLC — Immaculate Matriculation School, State Board (2021), 98.8%."
+    },
+    {
+      "id": "contact",
+      "keywords": ["contact", "email", "linkedin", "github", "leetcode", "reach", "connect", "resume"],
+      "reply": "You can email Mahizhavarthini at mahizhavarthinir@gmail.com, connect via LinkedIn, GitHub, or LeetCode in the Contact section, or submit the form under \"Let's Build Something\". Her resume PDF is also available via the Download Resume button."
+    }
+  ],
+  "fallback": "I can tell you about my projects, skills, education or research."
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="ProLet AI Multilingual Letter Generator UI illustration">
+  <rect width="640" height="360" fill="#0B0D10"/>
+  <circle cx="490" cy="95" r="100" fill="#10D992" opacity="0.08"/>
+  <circle cx="130" cy="270" r="100" fill="#DC263E" opacity="0.08"/>
+  <rect x="28" y="26" width="584" height="308" rx="16" fill="#11151C" stroke="#262D38" stroke-width="1.5"/>
+  <text x="48" y="54" fill="#9CA3AF" font-family="monospace" font-size="11">PROLET AI • GEMINI MULTILINGUAL STUDIO</text>
+  <!-- Language Pills -->
+  <rect x="48" y="74" width="66" height="26" rx="13" fill="#10D992"/>
+  <text x="81" y="91" text-anchor="middle" fill="#080A0C" font-family="monospace" font-size="11" font-weight="700">EN</text>
+  <rect x="124" y="74" width="66" height="26" rx="13" fill="#0B0D10" stroke="#374151"/>
+  <text x="157" y="91" text-anchor="middle" fill="#F4F5F7" font-family="monospace" font-size="11">TA</text>
+  <rect x="200" y="74" width="66" height="26" rx="13" fill="#0B0D10" stroke="#374151"/>
+  <text x="233" y="91" text-anchor="middle" fill="#F4F5F7" font-family="monospace" font-size="11">HI</text>
+  <rect x="276" y="74" width="66" height="26" rx="13" fill="#0B0D10" stroke="#DC263E"/>
+  <text x="309" y="91" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="11">FR</text>
+  <!-- Document Card -->
+  <rect x="48" y="116" width="320" height="196" rx="12" fill="#0B0D10" stroke="#10D992" stroke-width="1.5"/>
+  <rect x="70" y="140" width="140" height="12" rx="6" fill="#10D992"/>
+  <rect x="70" y="166" width="268" height="9" rx="4.5" fill="#374151"/>
+  <rect x="70" y="186" width="246" height="9" rx="4.5" fill="#374151"/>
+  <rect x="70" y="206" width="260" height="9" rx="4.5" fill="#374151"/>
+  <rect x="70" y="226" width="190" height="9" rx="4.5" fill="#DC263E" opacity="0.65"/>
+  <rect x="70" y="260" width="110" height="28" rx="14" fill="#10D992" opacity="0.18" stroke="#10D992"/>
+  <text x="125" y="278" text-anchor="middle" fill="#10D992" font-family="monospace" font-size="10" font-weight="700">GENERATED</text>
+  <!-- Metrics Panel -->
+  <rect x="388" y="116" width="202" height="90" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <text x="489" y="156" text-anchor="middle" fill="#10D992" font-family="sans-serif" font-size="26" font-weight="800">~80%</text>
+  <text x="489" y="182" text-anchor="middle" fill="#9CA3AF" font-family="monospace" font-size="10">FASTER DOC CREATION</text>
+
+  <rect x="388" y="222" width="202" height="90" rx="12" fill="#0B0D10" stroke="#DC263E" stroke-width="1.5"/>
+  <text x="489" y="262" text-anchor="middle" fill="#F4F5F7" font-family="sans-serif" font-size="26" font-weight="800">&lt;2s</text>
+  <text x="489" y="288" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="10">SUB-2S LATENCY</text>
+</svg>

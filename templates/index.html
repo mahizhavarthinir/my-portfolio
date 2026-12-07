@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ portfolio.profile.name }} — AI &amp; Full-Stack Developer Portfolio</title>
+  <meta name="description" content="{{ portfolio.profile.name }} ({{ portfolio.profile.casual_name }}), {{ portfolio.profile.title }}. {{ portfolio.profile.positioning }}">
+  <meta property="og:title" content="{{ portfolio.profile.name }} — AI &amp; Full-Stack Portfolio">
+  <meta property="og:description" content="{{ portfolio.profile.positioning }}">
+  <meta property="og:type" content="website">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- System Initialization Preloader (0% -> 100%) -->
+  <div class="system-preloader" id="systemPreloader" aria-hidden="true">
+    <span class="preloader-top-tag">INITIALIZING SYSTEM</span>
+    <div class="preloader-center">
+      <p class="preloader-name">{{ portfolio.profile.name | upper }}</p>
+      <p class="preloader-sub">AI &amp; DATA SCIENCE &bull; FULL-STACK PORTFOLIO</p>
+      <div class="preloader-percent" id="preloaderPercent">0%</div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar-track">
+          <div class="preloader-bar-fill" id="preloaderBarFill"></div>
+        </div>
+        <div class="preloader-bar-meta">
+          <span>LOADING MODULES...</span>
+          <span id="preloaderStatusText">INITIALIZING</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle Film Grain & Custom Cursor -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Navbar -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo">
+        <span>{{ portfolio.profile.casual_name }}<span class="brand-accent">.</span></span>
+      </a>
+
+      <div class="nav-right-controls">
+        <ul class="nav-links" id="navMenu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#research" class="nav-link">Research</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+
+        <button
+          type="button"
+          class="cmd-trigger-btn"
+          id="cmdPaletteBtn"
+          aria-label="Open command palette (Ctrl+K)"
+          title="Command Palette (Ctrl+K)"
+        >
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeModeToggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="false"
+          title="Toggle Dark / Light Mode"
+        >
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Editorial Dark Studio Portrait + Cycling Giant Display Title) -->
+    <section id="home" class="section hero-section">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-studio-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">HI, I'M {{ portfolio.profile.name | upper }}</p>
+
+          <h1
+            class="hero-giant-title"
+            id="heroCycleTitle"
+            data-titles='["FULL STACK\nDEVELOPER", "AI &amp; DATA SCIENCE\nBUILDER", "RAG &amp; AGENTIC\nAI SYSTEMS"]'
+          >
+            <span class="title-line-solid">FULL STACK</span>
+            <span class="title-line-muted">DEVELOPER</span>
+          </h1>
+
+          <p class="hero-positioning">{{ portfolio.profile.positioning }}</p>
+          <p class="hero-submeta">
+            {{ portfolio.profile.title }} &bull; {{ portfolio.profile.college }}
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary magnetic-btn shimmer-btn">
+              <span>View My Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="{{ url_for('download_resume') }}" class="btn btn-secondary magnetic-btn shimmer-btn" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>{{ portfolio.profile.resume_label }}</span>
+            </a>
+          </div>
+
+          <a href="#about" class="scroll-cue">
+            <span>&darr;</span>
+            <span>SCROLL TO EXPLORE TIMELINE</span>
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-portrait-stage" id="heroPortraitParallax">
+            <img
+              src="{{ url_for('static', filename=portfolio.profile.intro_poster) }}"
+              alt="Full-body studio portrait of {{ portfolio.profile.name }} in a dark blazer"
+              class="hero-portrait-img hero-portrait-poster"
+              width="682"
+              height="1024"
+            >
+            <video
+              id="heroIntroVideo"
+              class="hero-portrait-img hero-portrait-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="{{ url_for('static', filename=portfolio.profile.intro_poster) }}"
+              width="688"
+              height="1024"
+              aria-label="Full-body studio portfolio video of {{ portfolio.profile.name }}"
+            >
+              <source src="{{ url_for('static', filename=portfolio.profile.intro_video) }}" type="video/mp4">
+            </video>
+            <div class="hero-portrait-fade" aria-hidden="true"></div>
+            <span class="hero-float-pill pill-left" aria-hidden="true">6+ APPS SHIPPED</span>
+            <span class="hero-float-pill pill-right" aria-hidden="true">&lt;2S LATENCY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Editorial Marquee -->
+      <div class="marquee-wrap" aria-label="Core Technologies">
+        <div class="marquee-track">
+          <span>{{ portfolio.profile.marquee }} &bull; </span>
+          <span>{{ portfolio.profile.marquee }} &bull; </span>
+          <span>{{ portfolio.profile.marquee }} &bull; </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION (Bento Portrait Card + Objective + Core Execution Root Map + Stats) -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-bento reveal">
+          <aside class="about-photo-card glass-card">
+            <div class="about-photo-wrap">
+              <img
+                src="{{ url_for('static', filename=portfolio.profile.profile_image) }}"
+                alt="Portrait of {{ portfolio.profile.name }}"
+                loading="lazy"
+                width="552"
+                height="819"
+              >
+            </div>
+            <span class="about-photo-badge">{{ portfolio.profile.college }}</span>
+          </aside>
+
+          <div class="about-copy-col">
+            <span class="mono-pill">// ABOUT ME</span>
+            <h2 class="section-title-left">Hello, I'm <span class="accent-warm">{{ portfolio.profile.name }}</span></h2>
+            <p class="about-objective">{{ portfolio.about.career_objective }}</p>
+
+            <div class="about-focus-row">
+              <article class="mini-focus-card glass-card spotlight-card">
+                <span class="mini-label">Multi-Agent &amp; RAG</span>
+                <p>CrewAI, LangChain, MCP &amp; ChromaDB</p>
+              </article>
+              <article class="mini-focus-card glass-card spotlight-card">
+                <span class="mini-label">Full-Stack Web</span>
+                <p>FastAPI, Flask, React, Next.js &amp; SQL</p>
+              </article>
+              <article class="mini-focus-card glass-card spotlight-card">
+                <span class="mini-label">Local LLMs</span>
+                <p>Docker, Ollama, LLaMA 3 &amp; Mistral</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Execution Root Map (4-Column Horizontal Flow Matching Video Frame 00:20) -->
+        <div class="execution-map-block reveal">
+          <div class="centered-header">
+            <span class="mono-pill">// KEY STRENGTHS</span>
+            <h3 class="section-title-center">Core Execution Root Map</h3>
+          </div>
+
+          <div class="execution-map-grid">
+            <div class="execution-line" aria-hidden="true"></div>
+            {% for strength in portfolio.about.strengths %}
+            <article class="execution-card glass-card spotlight-card">
+              <div class="exec-node" aria-hidden="true">0{{ loop.index }}</div>
+              <h4>{{ strength.title }}</h4>
+              <p>{{ strength.detail }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Animated Headline Stat Counters -->
+        <div class="stats-strip reveal" aria-label="Headline Achievements">
+          {% for stat in portfolio.about.stats %}
+          <article class="stat-card glass-card spotlight-card">
+            <strong
+              class="stat-value"
+              data-count="{{ stat.value }}"
+              data-prefix="{{ stat.prefix or '' }}"
+              data-suffix="{{ stat.suffix or '' }}"
+              data-decimals="{{ stat.decimals or 0 }}"
+            >{{ stat.prefix or '' }}{{ stat.value }}{{ stat.suffix or '' }}</strong>
+            <span class="stat-label">{{ stat.label }}</span>
+          </article>
+          {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION ("Technologies I Work With" Pill Matrix) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="centered-header reveal">
+          <span class="mono-pill">// TECHNICAL STACK</span>
+          <h2 class="section-title-center">Technologies I Work With</h2>
+          <p class="section-sub-center">
+            Full-stack engineering paired with RAG pipelines, multi-agent systems, and on-device LLMs.
+          </p>
+        </div>
+
+        <div class="skill-filter-tabs reveal" role="tablist" aria-label="Skill Categories">
+          <button type="button" class="filter-pill is-active" data-skill-filter="All" role="tab" aria-selected="true">All</button>
+          {% for cat in portfolio.skills.categories %}
+          <button type="button" class="filter-pill" data-skill-filter="{{ cat.name }}" role="tab" aria-selected="false">{{ cat.name }}</button>
+          {% endfor %}
+        </div>
+
+        <div class="tech-groups-wrap reveal" id="skillsGroupsWrap">
+          {% for cat in portfolio.skills.categories %}
+          <div class="tech-group-block" data-skill-group="{{ cat.name }}">
+            <h3 class="tech-group-title">{{ cat.name }}</h3>
+            <div class="tech-pill-cloud">
+              {% for item in cat["items"] %}
+              <span class="tech-chip-item glass-card">{{ item }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS SECTION (3-Column Featured Engineering Projects + Filter) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="centered-header reveal">
+          <span class="mono-pill">// SELECTED WORK</span>
+          <h2 class="section-title-center">Featured Engineering Projects</h2>
+          <p class="section-sub-center">
+            End-to-end applications built from architecture and modeling to deployment.
+          </p>
+        </div>
+
+        <div class="project-filters reveal" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-pill is-active" data-project-filter="All">All</button>
+          <button type="button" class="filter-pill" data-project-filter="AI-ML">AI-ML</button>
+          <button type="button" class="filter-pill" data-project-filter="Full-Stack">Full-Stack</button>
+          <button type="button" class="filter-pill" data-project-filter="Local-LLM">Local-LLM</button>
+        </div>
+
+        <div class="projects-carousel-viewport" id="projectsCarouselViewport">
+          <div class="projects-grid" id="projectsGrid">
+          {% for project in portfolio.projects %}
+          <article
+            class="glass-card spotlight-card project-card reveal"
+            data-tags='{{ project.filter_tags | tojson }}'
+          >
+            <div class="project-media">
+              <img
+                src="{{ url_for('static', filename=project.image) }}"
+                alt="{{ project.title }} preview"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <span class="project-duration">{{ project.duration }}</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-subtitle">{{ project.subtitle }}</span>
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p class="project-desc">{{ project.description }}</p>
+
+              <ul class="project-tags" aria-label="Technologies used">
+                {% for tech in project.technologies %}
+                <li class="tag-chip">{{ tech }}</li>
+                {% endfor %}
+              </ul>
+
+              {% if project.github_url or project.live_url %}
+              <div class="project-links">
+                {% if project.github_url %}
+                <a
+                  href="{{ project.github_url }}"
+                  class="btn btn-sm btn-secondary shimmer-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub &rarr;
+                </a>
+                {% endif %}
+                {% if project.live_url %}
+                <a
+                  href="{{ project.live_url }}"
+                  class="btn btn-sm btn-primary shimmer-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo &rarr;
+                </a>
+                {% endif %}
+              </div>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESEARCH & PUBLISHED WORK SECTION -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="centered-header reveal">
+          <span class="mono-pill">// PUBLICATIONS</span>
+          <h2 class="section-title-center">Research &amp; Published Work</h2>
+        </div>
+
+        <div class="research-grid">
+          {% for paper in portfolio.research %}
+          <article class="glass-card spotlight-card research-card reveal">
+            <div class="research-meta-top">
+              <span class="research-badge">{{ paper.label }}</span>
+              <span class="research-journal">{{ paper.publication }}</span>
+            </div>
+            <h3 class="research-title">{{ paper.title }}</h3>
+            <p class="research-inst">{{ paper.institution }}</p>
+            <p class="research-summary">{{ paper.summary }}</p>
+            <div class="research-ids">
+              {% if paper.issn %}
+              <span class="id-chip">{{ paper.issn }}</span>
+              {% endif %}
+              <span class="id-chip">{{ paper.ref_no }}</span>
+            </div>
+          </article>
+          {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION SECTION (Self-Drawing Vertical Timeline) -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="centered-header reveal">
+          <span class="mono-pill">// ACADEMIC PATH</span>
+          <h2 class="section-title-center">Education</h2>
+        </div>
+
+        <div class="scroll-timeline" data-scroll-timeline>
+          <div class="scroll-timeline-track" aria-hidden="true">
+            <div class="scroll-timeline-progress"></div>
+          </div>
+
+          {% for edu in portfolio.education %}
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="glass-card spotlight-card edu-card">
+              <div class="edu-card-top">
+                <div>
+                  <h3 class="edu-degree">{{ edu.degree }}</h3>
+                  <p class="edu-inst">{{ edu.institution }}</p>
+                </div>
+                <span class="edu-period">{{ edu.period }}</span>
+              </div>
+              <p class="edu-score">{{ edu.score }}</p>
+            </div>
+          </article>
+          {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION ("Let's Build Something Exceptional.") -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left-col reveal">
+            <span class="mono-pill">// GET IN TOUCH</span>
+            <h2 class="contact-headline">Let's Build Something<br><span class="accent-warm">Exceptional.</span></h2>
+            <p class="body-text">
+              Open to AI/ML engineering collaborations, multi-agent builds, and full-stack software projects.
+            </p>
+
+            <div class="contact-links-grid">
+              <a href="mailto:{{ portfolio.contact.email }}" class="contact-mini-card glass-card spotlight-card">
+                <span class="contact-label">Email</span>
+                <strong>{{ portfolio.contact.email }}</strong>
+              </a>
+              <a href="{{ portfolio.contact.linkedin }}" target="_blank" rel="noopener noreferrer" class="contact-mini-card glass-card spotlight-card">
+                <span class="contact-label">LinkedIn</span>
+                <strong>mahizhavarthini-ramanathan</strong>
+              </a>
+              <a href="{{ portfolio.contact.github }}" target="_blank" rel="noopener noreferrer" class="contact-mini-card glass-card spotlight-card">
+                <span class="contact-label">GitHub</span>
+                <strong>mahizhavarthinir-github</strong>
+              </a>
+              <a href="{{ portfolio.contact.leetcode }}" target="_blank" rel="noopener noreferrer" class="contact-mini-card glass-card spotlight-card">
+                <span class="contact-label">LeetCode</span>
+                <strong>Mahizhavarthini</strong>
+              </a>
+            </div>
+          </div>
+
+          <form
+            id="contactForm"
+            class="glass-card spotlight-card contact-form reveal"
+            action="{{ url_for('contact') }}"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name <span class="required-mark">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Your name" required minlength="2" maxlength="100" autocomplete="name">
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email <span class="required-mark">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required maxlength="150" autocomplete="email">
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company / Organisation <span class="optional-tag">(Optional)</span></label>
+              <input type="text" id="company" name="company" placeholder="Company, lab, or university" maxlength="150" autocomplete="organization">
+              <span class="field-error" id="error-company" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message <span class="required-mark">*</span></label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about what we can build together..." required minlength="10" maxlength="3000"></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <div id="contactSuccessAnim" class="success-check-banner" hidden>
+              <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14 27l7 7 16-16"/>
+              </svg>
+              <span id="contactSuccessText">Message sent!</span>
+            </div>
+
+            <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary magnetic-btn shimmer-btn btn-submit">
+              <span class="btn-label">Send Message</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 {{ portfolio.profile.name }} &bull; {{ portfolio.profile.title }}</p>
+      <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="commandPalette" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+    <div class="glass-card cmd-card">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prompt">&gt;_</span>
+        <input type="text" id="cmdSearchInput" placeholder="Jump to section, toggle theme, open GitHub or LinkedIn..." autocomplete="off" aria-label="Search commands">
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Floating "Ask Mahi's AI" Chat Widget -->
+  <div class="ai-chat-widget" id="aiChatWidget">
+    <div class="ai-chat-panel glass-card" id="aiChatPanel" role="dialog" aria-label="Ask Mahi's AI" hidden>
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Ask Mahi's AI</strong>
+            <span>Projects &bull; Skills &bull; Research</span>
+          </div>
+        </div>
+        <button type="button" class="ai-chat-close" id="aiChatClose" aria-label="Close AI chat">&times;</button>
+      </div>
+
+      <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite">
+        <div class="ai-msg ai-msg-bot">
+          Hello! Ask me about Mahi's AI projects, tech stack, IJRPR research papers, or education.
+        </div>
+      </div>
+
+      <div class="ai-quick-prompts">
+        <button type="button" class="quick-prompt-btn" data-prompt="Show projects">Show projects</button>
+        <button type="button" class="quick-prompt-btn" data-prompt="What are your skills?">What are your skills?</button>
+        <button type="button" class="quick-prompt-btn" data-prompt="Research work">Research work</button>
+      </div>
+
+      <form class="ai-chat-form" id="aiChatForm">
+        <input type="text" id="aiChatInput" placeholder="Ask about projects, skills, research..." maxlength="300" autocomplete="off" aria-label="Ask Mahi's AI">
+        <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-chat-fab" id="aiChatToggle" aria-expanded="false" aria-controls="aiChatPanel">
+      <span>Ask Mahi's AI</span>
+    </button>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

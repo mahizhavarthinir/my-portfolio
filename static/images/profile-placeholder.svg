@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="Developer profile placeholder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1026"/>
+      <stop offset="50%" stop-color="#131c3d"/>
+      <stop offset="100%" stop-color="#080d1d"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="silhouetteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" rx="32" fill="url(#bgGrad)"/>
+  <circle cx="180" cy="180" r="142" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-dasharray="10 8" opacity="0.7"/>
+  <circle cx="180" cy="180" r="126" fill="#0f172a" stroke="url(#ringGrad)" stroke-width="2" opacity="0.9"/>
+  <circle cx="180" cy="142" r="44" fill="url(#silhouetteGrad)"/>
+  <path d="M98 268c8-48 40-72 82-72s74 24 82 72" fill="url(#silhouetteGrad)"/>
+  <rect x="76" y="294" width="208" height="28" rx="14" fill="#111b36" stroke="#334155"/>
+  <text x="180" y="313" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">PROFILE IMAGE PLACEHOLDER</text>
+</svg>
+

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="AI Research Assistant RAG-LLM-MCP architecture illustration">
+  <rect width="640" height="360" fill="#0B0D10"/>
+  <circle cx="510" cy="80" r="100" fill="#10D992" opacity="0.08"/>
+  <circle cx="130" cy="280" r="100" fill="#DC263E" opacity="0.08"/>
+  <rect x="28" y="26" width="584" height="308" rx="16" fill="#11151C" stroke="#262D38" stroke-width="1.5"/>
+  <text x="48" y="54" fill="#9CA3AF" font-family="monospace" font-size="11">AI RESEARCH ASSISTANT • UNIFIED RAG-LLM-MCP</text>
+  <!-- Docs Node -->
+  <rect x="48" y="84" width="144" height="96" rx="12" fill="#0B0D10" stroke="#374151"/>
+  <text x="64" y="108" fill="#9CA3AF" font-family="monospace" font-size="10">CORPUS</text>
+  <text x="64" y="128" fill="#F4F5F7" font-family="sans-serif" font-size="12" font-weight="700">User Papers</text>
+  <rect x="64" y="142" width="106" height="8" rx="4" fill="#262D38"/>
+  <rect x="64" y="158" width="84" height="8" rx="4" fill="#10D992" opacity="0.6"/>
+  <!-- Vector Store + MCP -->
+  <rect x="242" y="84" width="154" height="96" rx="12" fill="#0B0D10" stroke="#10D992" stroke-width="1.6"/>
+  <text x="258" y="108" fill="#10D992" font-family="monospace" font-size="10" font-weight="700">RETRIEVAL + MCP</text>
+  <text x="258" y="128" fill="#F4F5F7" font-family="sans-serif" font-size="12" font-weight="700">FAISS / Chroma</text>
+  <rect x="258" y="144" width="118" height="18" rx="9" fill="#DC263E" opacity="0.18" stroke="#DC263E"/>
+  <text x="317" y="157" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="9">LIVE TOOLS</text>
+  <!-- Cited Response -->
+  <rect x="446" y="84" width="144" height="96" rx="12" fill="#0B0D10" stroke="#DC263E" stroke-width="1.6"/>
+  <text x="462" y="108" fill="#DC263E" font-family="monospace" font-size="10" font-weight="700">GROUNDED</text>
+  <text x="462" y="128" fill="#F4F5F7" font-family="sans-serif" font-size="12" font-weight="700">Cited Answer</text>
+  <rect x="462" y="144" width="38" height="18" rx="5" fill="#10D992" opacity="0.2" stroke="#10D992"/>
+  <text x="481" y="157" text-anchor="middle" fill="#10D992" font-family="monospace" font-size="10">[1]</text>
+  <rect x="508" y="144" width="38" height="18" rx="5" fill="#10D992" opacity="0.2" stroke="#10D992"/>
+  <text x="527" y="157" text-anchor="middle" fill="#10D992" font-family="monospace" font-size="10">[2]</text>
+  <path d="M192 132h50M396 132h50" stroke="#10D992" stroke-width="2.4" stroke-dasharray="5 4"/>
+  <!-- Citation Preview -->
+  <rect x="48" y="204" width="542" height="108" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <rect x="68" y="224" width="190" height="12" rx="6" fill="#10D992"/>
+  <rect x="68" y="248" width="490" height="9" rx="4.5" fill="#374151"/>
+  <rect x="68" y="268" width="420" height="9" rx="4.5" fill="#374151"/>
+  <text x="68" y="296" fill="#9CA3AF" font-family="monospace" font-size="10">IJRPR ISSN 2582-7421 • VERIFIABLE EVIDENCE PIPELINE</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Geometric studio grid study">
+  <rect width="600" height="480" fill="#09090B"/>
+  <g fill="none" stroke="#E6C280" stroke-width="2">
+    <circle cx="300" cy="240" r="150" stroke-dasharray="8 6" opacity="0.65"/>
+    <path d="M300 70 C395 165, 395 315, 300 410 C205 315, 205 165, 300 70 Z"/>
+    <path d="M130 240 C225 145, 375 145, 470 240 C375 335, 225 335, 130 240 Z"/>
+    <rect x="210" y="150" width="180" height="180" rx="28" transform="rotate(45 300 240)" stroke="#F5F5F7" opacity="0.65"/>
+  </g>
+  <circle cx="300" cy="240" r="7" fill="#E6C280"/>
+</svg>

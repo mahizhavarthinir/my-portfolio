@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Predictive Maintenance ML sensor telemetry illustration">
+  <rect width="640" height="360" fill="#0B0D10"/>
+  <circle cx="140" cy="270" r="100" fill="#10D992" opacity="0.08"/>
+  <circle cx="510" cy="90" r="95" fill="#DC263E" opacity="0.09"/>
+  <rect x="28" y="26" width="584" height="308" rx="16" fill="#11151C" stroke="#262D38" stroke-width="1.5"/>
+  <text x="48" y="54" fill="#9CA3AF" font-family="monospace" font-size="11">PREDICTIVE MAINTENANCE • SCIKIT-LEARN PIPELINE</text>
+  <rect x="444" y="38" width="146" height="22" rx="11" fill="#DC263E" opacity="0.18" stroke="#DC263E"/>
+  <text x="517" y="53" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="10" font-weight="700">ANOMALY ALERT</text>
+  <!-- Telemetry Chart -->
+  <rect x="48" y="76" width="542" height="162" rx="12" fill="#0B0D10" stroke="#262D38"/>
+  <line x1="68" y1="126" x2="570" y2="126" stroke="#DC263E" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7"/>
+  <text x="490" y="118" fill="#DC263E" font-family="monospace" font-size="9">THRESHOLD</text>
+  <polyline points="72,204 128,186 184,194 240,164 296,178 352,144 408,162 464,104 516,134 568,154" fill="none" stroke="#10D992" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="464" cy="104" r="7" fill="#DC263E"/>
+  <circle cx="352" cy="144" r="5" fill="#10D992"/>
+  <!-- Pipeline Steps -->
+  <rect x="48" y="254" width="166" height="56" rx="10" fill="#0B0D10" stroke="#262D38"/>
+  <text x="131" y="278" text-anchor="middle" fill="#9CA3AF" font-family="monospace" font-size="9">STEP 01</text>
+  <text x="131" y="296" text-anchor="middle" fill="#F4F5F7" font-family="sans-serif" font-size="11" font-weight="700">Sensor Cleaning</text>
+
+  <rect x="236" y="254" width="166" height="56" rx="10" fill="#0B0D10" stroke="#10D992"/>
+  <text x="319" y="278" text-anchor="middle" fill="#10D992" font-family="monospace" font-size="9">STEP 02</text>
+  <text x="319" y="296" text-anchor="middle" fill="#F4F5F7" font-family="sans-serif" font-size="11" font-weight="700">Feature Extraction</text>
+
+  <rect x="424" y="254" width="166" height="56" rx="10" fill="#0B0D10" stroke="#DC263E"/>
+  <text x="507" y="278" text-anchor="middle" fill="#DC263E" font-family="monospace" font-size="9">STEP 03</text>
+  <text x="507" y="296" text-anchor="middle" fill="#F4F5F7" font-family="sans-serif" font-size="11" font-weight="700">Failure Prediction</text>
+</svg>

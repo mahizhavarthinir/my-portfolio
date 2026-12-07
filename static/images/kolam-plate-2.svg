@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-label="Editorial studio AI architecture plate">
+  <rect width="600" height="480" fill="#121216"/>
+  <rect x="40" y="40" width="520" height="400" rx="20" fill="#09090B" stroke="#27272A" stroke-width="2"/>
+  <path d="M140 360 L140 200 Q300 80 460 200 L460 360 Z" fill="none" stroke="#E6C280" stroke-width="2.2"/>
+  <circle cx="300" cy="215" r="40" fill="none" stroke="#F5F5F7" stroke-width="2"/>
+  <circle cx="300" cy="215" r="7" fill="#E6C280"/>
+  <text x="300" y="330" text-anchor="middle" fill="#F5F5F7" font-family="monospace" font-size="16">AI SYSTEMS ARCHITECTURE</text>
+</svg>
